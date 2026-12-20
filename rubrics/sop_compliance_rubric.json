@@ -1,0 +1,30 @@
+{
+  "rubric_name": "Warehouse & Material Planning SOP Compliance v1.0",
+  "passing_threshold": 80,
+  "criteria": [
+    {
+      "id": "REV-01",
+      "name": "Document Control & Versioning",
+      "weight": 20,
+      "description": "Includes document ID, effective date, revision number, and approving owner."
+    },
+    {
+      "id": "SAF-02",
+      "name": "Safety & PPE Requirements",
+      "weight": 25,
+      "description": "Explicitly lists required PPE, lockout/tagout, or ergonomic handling precautions."
+    },
+    {
+      "id": "PRC-03",
+      "name": "Unambiguous Step-by-Step Procedure",
+      "weight": 25,
+      "description": "Uses numbered active-voice instructions with clear system/ERP transactions."
+    },
+    {
+      "id": "EXC-04",
+      "name": "Exception Handling & Escalation",
+      "weight": 30,
+      "description": "Defines what to do on discrepancies (damaged freight, short ships, RMA, QA hold) and who to notify."
+    }
+  ]
+}
