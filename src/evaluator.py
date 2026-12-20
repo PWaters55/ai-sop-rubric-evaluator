@@ -1,23 +1,22 @@
 import json
 import os
 from dotenv import load_dotenv
-from openai import AzureOpenAI
+from openai import OpenAI
 from src.schemas import SOPAuditResult
 
 load_dotenv()
 
 
-def get_client() -> AzureOpenAI:
-    return AzureOpenAI(
-        azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
-        api_key=os.environ["AZURE_OPENAI_API_KEY"],
-        api_version=os.environ.get("AZURE_OPENAI_API_VERSION", "2024-08-01-preview"),
+def get_client() -> OpenAI:
+    return OpenAI(
+        base_url=os.environ["OPENAI_BASE_URL"],
+        api_key=os.environ["OPENAI_API_KEY"],
     )
 
 
 def evaluate_sop(doc_name: str, sop_text: str, rubric: dict) -> SOPAuditResult:
     client = get_client()
-    deployment = os.environ.get("AZURE_OPENAI_DEPLOYMENT", "gpt-4o-mini")
+    model = os.environ.get("OPENAI_MODEL", "gemini-2.5-flash")
 
     system_prompt = (
         "You are a senior Supply Chain Quality Assurance Auditor. "
@@ -39,7 +38,7 @@ SOP Content:
 """
 
     response = client.beta.chat.completions.parse(
-        model=deployment,
+        model=model,
         temperature=0.0,  # Deterministic scoring for repeatable QA audits
         messages=[
             {"role": "system", "content": system_prompt},
