@@ -34,3 +34,64 @@ ai-sop-rubric-evaluator/
 │   ├── evaluator.py                 # OpenAI-compatible LLM client + deterministic scorer
 │   └── report_generator.py          # Converts JSON scorecard -> Markdown HITL audit report
 └── main.py                          # CLI entry point
+```
+
+---
+
+## Quick Start
+
+### 1. Clone the Repo & Install Dependencies
+```bash
+git clone https://github.com/PWaters55/ai-sop-rubric-evaluator.git
+cd ai-sop-rubric-evaluator
+pip install -r requirements.txt
+```
+
+### 2. Configure Environment Variables
+Copy `.env.example` to `.env` and add your API key from any **OpenAI-compatible provider** (such as Google AI Studio / Gemini API, Groq, Azure OpenAI / Microsoft Foundry, or a local Ollama instance). `.env` is listed in `.gitignore` and is never committed.
+
+```bash
+cp .env.example .env
+```
+
+Example `.env`:
+```env
+OPENAI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+OPENAI_API_KEY=your_free_api_key_here
+OPENAI_MODEL=gemini-2.5-flash
+```
+
+### 3. Run an Audit
+```bash
+python main.py --doc sample_docs/sop_receiving_flawed.md
+```
+
+Outputs are saved automatically to `outputs/`:
+* **`<doc_name>_audit.json`** — Machine-readable scorecard for downstream dashboards or ERP/QA logs.
+* **`<doc_name>_audit.md`** — Human-readable Markdown audit report with remediation steps and a reviewer sign-off checklist.
+
+---
+
+## Sample Rubric Criteria (`sop_compliance_rubric.json`)
+
+| ID | Criterion | Weight | Requirement |
+| :--- | :--- | :---: | :--- |
+| `REV-01` | Document Control & Versioning | 20% | Document ID, effective date, revision number, and approving owner |
+| `SAF-02` | Safety & PPE Requirements | 25% | Explicit PPE, lockout/tagout, or ergonomic handling precautions |
+| `PRC-03` | Unambiguous Step-by-Step Procedure | 25% | Numbered active-voice instructions with clear system/ERP steps |
+| `EXC-04` | Exception Handling & Escalation | 30% | Clear actions for damaged freight, short ships, RMA, or QA hold |
+
+---
+
+## Tech Stack
+* **Language:** Python 3.10+
+* **Validation:** Pydantic v2
+* **AI Client:** `openai` SDK (configured for free-tier OpenAI-compatible APIs or Azure OpenAI / Microsoft Foundry)
+* **Config:** `python-dotenv`
+
+---
+
+## Author
+**Paul Waters III**  
+* Portfolio: [aguadome.us](https://aguadome.us)  
+* GitHub: [@PWaters55](https://github.com/PWaters55)
