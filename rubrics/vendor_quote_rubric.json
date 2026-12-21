@@ -1,0 +1,30 @@
+{
+  "rubric_name": "Vendor Quote & Commercial Terms Compliance v1.0",
+  "passing_threshold": 80,
+  "criteria": [
+    {
+      "id": "QTE-01",
+      "name": "Quote Control & Validity",
+      "weight": 20,
+      "description": "Includes quote reference number, issue date, expiration/validity window, and vendor contact details."
+    },
+    {
+      "id": "PRC-02",
+      "name": "Itemized Pricing & Currency",
+      "weight": 25,
+      "description": "Lists SKU/part numbers, unit prices, MOQ or quantity breaks, currency, and any tooling/setup or surcharge fees."
+    },
+    {
+      "id": "LOG-03",
+      "name": "Lead Time & Freight Terms (Incoterms)",
+      "weight": 30,
+      "description": "Clearly specifies quoted lead time (in business days or weeks), Incoterms/freight responsibility, and shipping origin."
+    },
+    {
+      "id": "TRM-04",
+      "name": "Payment Terms & Defect/RMA Policy",
+      "weight": 25,
+      "description": "Defines payment terms (e.g., Net 30/60), warranty or quality acceptance window, and return/RMA process for defective goods."
+    }
+  ]
+}
